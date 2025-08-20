@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Редактирование читателя</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #66afe9;
+            outline: none;
+            box-shadow: inset 0 1px 1px rgba(0,0,0,0.075), inset 0 -2px 1px rgba(102,175,233,.6);
+        }
+
+        .error {
+            color: #d9534f; /* красный цвет ошибок */
+            font-size: 13px;
+            margin-bottom: 12px;
+            min-height: 18px; /* чтобы место было всегда */
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff; /* синий */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color .3s ease;
+
+            /* Можно добавить эффект при наведении */
+        }
+
+        button[type="submit"]:hover {
+            background-color:#0056b3; /* темнее при наведении */
+        }
+    </style>
+</head>
+<body>
+
+<h1>Редактирование читателя:</h1>
+<form th:method="PATCH" th:action="@{/people/{id}(id=${person.getId()})}" th:object="${person}">
+
+    <label for="surname">Фамилия</label>
+    <input type="text" th:field="*{surname}" id="surname"/>
+    <div class="error" th:if="${#fields.hasErrors('surname')}" th:text="${#fields.errors('surname')}">Surname error</div>
+
+    <label for="name">Имя</label>
+    <input type="text" th:field="*{name}" id="name"/>
+    <div class="error" th:if="${#fields.hasErrors('name')}" th:text="${#fields.errors('name')}">Name error</div>
+
+    <label for="patronymic">Отчество (при наличии)</label>
+    <input type="text" th:field="*{patronymic}" id="patronymic"/>
+    <div class="error" th:if="${#fields.hasErrors('patronymic')}" th:text="${#fields.errors('patronymic')}">Patronymic error</div>
+
+    <label for="yearOfBirth">Год рождения</label>
+    <input type="text" th:field="*{yearOfBirth}" id="yearOfBirth"/>
+    <div class="error" th:if="${#fields.hasErrors('yearOfBirth')}" th:text="${#fields.errors('yearOfBirth')}">YearOfBirth error</div>
+
+    <button type="submit">Редактировать</button>
+
+</form>
+
+</body>
+</html>

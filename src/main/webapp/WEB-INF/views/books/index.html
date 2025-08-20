@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Список книг</title>
+    <style>
+        /* Общие стили страницы */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Контейнер для списка книг */
+        .books-list {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        /* Стиль для каждого элемента книги */
+        .book-item {
+            background-color: #ffffff;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        /* Эффект при наведении */
+        .book-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        /* Ссылки на книги */
+        .book-link {
+            text-decoration: none;
+            color: #2c3e50;
+            font-size: 18px;
+            display: block;
+        }
+
+        /* Стиль для разделителя */
+        hr {
+            width: 100%;
+            max-width: 700px;
+            border: none;
+            height: 1px;
+            background-color: #ccc;
+            margin: 30px 0;
+        }
+
+        /* Кнопка добавления книги */
+        .add-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color:#2980b9; /* синий */
+            color:white;
+            border-radius:8px;
+            text-decoration:none;
+            font-size:16px;
+            transition:.3s all ease;
+        }
+
+        .add-button:hover {
+            background-color:#1f6391; /* чуть темнее при наведении */
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<h1>Список книг</h1>
+
+<div class="books-list" th:each="book : ${books}">
+    <div class="book-item">
+        <a th:href="@{/books/{id}(id=${book.getId()})}"
+           th:text="${book.getTitle() + ', ' + book.getAuthor() + ', ' + book.getYear()}"
+           class="book-link">Книга</a>
+    </div>
+</div>
+
+<hr/>
+
+<a href="/books/new" class="add-button">Добавить книгу</a>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Поиск книг</title>
+    <style>
+        /* Общие стили страницы */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            margin: 0;
+        }
+
+        /* Стиль формы поиска */
+        form {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            max-width: 600px;
+            width: 100%;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        /* Эффект при наведении на форму */
+        form:hover {
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Метки формы */
+        label {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Поле ввода */
+        input[type="text"] {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+            flex-grow: 1;
+            min-width: 200px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        /* Фокус на поле ввода */
+        input[type="text"]:focus {
+            border-color: #2980b9;
+            box-shadow: inset 0 0 5px rgba(41,128,185,0.5);
+            outline: none;
+        }
+
+        /* Кнопка поиска */
+        input[type="submit"] {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            background-color:#2980b9; /* синий */
+            color:white;
+            font-size:1em;
+            cursor:pointer;
+            transition:.3s all ease-in-out;
+        }
+
+        /* Эффект при наведении на кнопку */
+        input[type="submit"]:hover {
+            background-color:#1f6391;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Стиль для блока с результатами */
+        .results {
+            margin-top:40px;
+            max-width:auto;
+            width:auto;
+            display:flex;
+            flex-direction:flex-start;
+            flex-wrap:auto;
+            gap :20 px
+        }
+
+        .book-item {
+            background-color:#ffffff;
+            padding :20 px;
+            border-radius :12 px;
+            box-shadow :0 px ;4 px ;8 px rgba (00 ,00 ,00 ,00 .15);
+            transition :all .3 s ease-in-out
+        }
+
+        .book-item:hover {
+            box-shadow :0 px ;6 px ;12 px rgba (00 ,00 ,00 ,00 .2);
+            transform :translateY(-2 px)
+        }
+
+        p {
+            margin-bottom :10 px
+        }
+
+        span {
+            display:inline-block
+        }
+
+    </style>
+</head>
+<body>
+
+<form th:method="POST" th:action="@{/books/search}">
+    <label for="query">Введите поисковой запрос:</label>
+    <input type="text" id="query" name="query"/>
+    <input type="submit" value="Искать!"/>
+</form>
+
+<div class="results" th:if="${books}">
+    <div th:switch="${books.isEmpty()}">
+        <div th:case="true">
+            <span>Книг не найдено</span>
+        </div>
+
+        <div th:case="false" th:each="book : ${books}" class="book-item">
+            <p th:text="${book.getTitle() + ', ' + book.getAuthor() + ', ' + book.getYear()}">Название, Автор, Год</p>
+
+            <div th:if="${book.getOwner() != null}">
+                <span>Книга сейчас у:</span> <span th:text="${book.getOwner().getFullName()}">Имя владельца</span>
+            </div>
+
+            <div th:if="${book.getOwner() == null}">
+                <span>Книга свободна</span>
+            </div>
+
+            <hr style="margin-top:-10px;"/>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

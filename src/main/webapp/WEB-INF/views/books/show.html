@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Информация о книге</title>
+    <style>
+        /* Общие стили страницы */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #eef2f3;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding: 50px 20px;
+            margin: 0;
+        }
+
+        /* Контейнер для содержимого */
+        .container {
+            max-width: 750px;
+            width: 100%;
+            background-color: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        /* Эффект при наведении на контейнер */
+        .container:hover {
+            box-shadow: 0 16px 32px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Стиль для текста книги */
+        p {
+            font-size: 1.4em;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* Разделы с условием */
+        .section {
+            margin-bottom: 35px;
+        }
+
+        /* Заголовки разделов */
+        h3 {
+            margin-bottom: 12px;
+            color: #34495e;
+            font-size: 1.6em;
+        }
+
+        /* Стиль для формы */
+        form {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Кнопки */
+        input[type="submit"],
+        button {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        /* Основная кнопка отправки */
+        input[type="submit"] {
+            background-color:#2980b9; /* синий */
+            color:white;
+        }
+
+        /* Кнопка "Удалить" с красным фоном */
+        button.delete {
+            background-color:#e74c3c;
+            color:white;
+        }
+
+        /* Эффекты при наведении на кнопки */
+        input[type="submit"]:hover,
+        button:hover {
+            background-color:#1f6391;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        button.delete:hover {
+            background-color:#c0392b;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Метки формы */
+        label {
+            font-weight: bold;
+            min-width: max-content; /* чтобы метка не сжималась */
+        }
+
+        /* Адаптивность для селектора и кнопок */
+        select {
+            padding:10px;
+            border-radius:6px;
+            border:1px solid #ccc;
+            font-size:14px;
+            transition:.2s all ease-in-out;
+
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Информация о книге -->
+    <p th:text="${book.getTitle() + ', ' + book.getAuthor() + ', ' + book.getYear()}">Название, Автор, Год</p>
+
+    <!-- Если книга у владельца -->
+    <div class="section" th:if="${owner}">
+        <h3>Книга сейчас у:</h3>
+        <p th:text="${owner.getFullName()}">Имя владельца</p>
+
+        <form th:method="PATCH" th:action="@{/books/{id}/release(id=${book.getId()})}">
+            <input type="submit" value="Освободить книгу"/>
+        </form>
+    </div>
+
+    <!-- Если книга свободна -->
+    <div class="section" th:if="${people}">
+        <h3>Эта книга свободна. Кому назначить ее?</h3>
+
+        <form th:method="PATCH" th:action="@{/books/{id}/assign(id=${book.getId()})}">
+            <label for="person">Выберите человека:</label>
+
+            <select th:object="${person}" th:field="*{id}" id="person">
+                <option th:each="person : ${people}" th:value="${person.getId()}" th:text="${person.getFullName()}">
+                </option>
+            </select>
+
+            <button type="submit">Назначить книгу</button>
+
+        </form></div>
+
+    <!-- Разделы редактирования и удаления -->
+    <hr style="margin-top:50px; margin-bottom:-10px; border:none; height:auto;"/>
+
+    <div style="display:flex; gap:15px; flex-wrap:auto;">
+        <form th:method="GET" th:action="@{/books/{id}/edit(id=${book.getId()})}">
+            <button type="submit">Редактировать</button>
+        </form>
+
+        <form th:method="DELETE" th:action="@{/books/{id}(id=${book.getId()})}">
+            <button type="submit" class="delete">Удалить</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
